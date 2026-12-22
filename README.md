@@ -3,8 +3,10 @@
 A small Christmas API. Ping it for presents, milk, socks and your
 naughty-or-nice verdict. No key, no sign-up, no dependencies, some coal.
 
+**Try it: <https://kringle-kappa.vercel.app>**
+
 ```console
-$ curl localhost:2512/milk
+$ curl https://kringle-kappa.vercel.app/milk
 {
   "present": "milk",
   "emoji": "🥛",
@@ -12,11 +14,11 @@ $ curl localhost:2512/milk
   "nice_points": 5
 }
 
-$ curl "localhost:2512/socks?format=text"
+$ curl "https://kringle-kappa.vercel.app/socks?format=text"
 🧦 One left sock. The right one ships in January.
 ```
 
-## Run it
+## Run your own
 
 You need Node.js 20 or newer. There is nothing to install.
 
