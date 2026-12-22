@@ -1,6 +1,6 @@
 import { hashName, isNice, sleepsUntilChristmas } from '../builtins.js';
 import { closest } from '../errors.js';
-import { page } from './page.js';
+import { homePage, verdictPage } from './page.js';
 import { NAUGHTY_REASONS, NICE_REASONS, PRESENTS, REINDEER } from './presents.js';
 
 const MAX_NAME = 60;
@@ -8,8 +8,11 @@ const HEADERS = {
   'access-control-allow-origin': '*',
   'cache-control': 'no-store',
   'x-content-type-options': 'nosniff',
-  vary: 'accept',
+  vary: 'accept, user-agent',
 };
+
+// Link previews want the page, but their bots often accept anything, as curl does.
+const PREVIEW_BOT = /bot\b|facebookexternalhit|whatsapp|slack|embedly|skypeuripreview/i;
 
 const ENDPOINTS = {
   '/presents': 'A surprise present. Add ?name=You, if you dare.',
@@ -102,7 +105,7 @@ export function createHandler({ random = Math.random, now = () => new Date(), li
   }
 
   return function handle(request, { ip = 'unknown', path } = {}) {
-    const { pathname, searchParams } = new URL(request.url);
+    const { origin, pathname, searchParams } = new URL(request.url);
     const accept = request.headers.get('accept') ?? '';
     const send = (status, body, headers = {}) => {
       const plain = searchParams.get('format') === 'text' || accept.startsWith('text/plain');
@@ -124,11 +127,14 @@ export function createHandler({ random = Math.random, now = () => new Date(), li
       return send(405, { error: "You can't give presents to Santa. Only GET them." }, { allow: 'GET, HEAD, OPTIONS' });
     }
     const where = path ?? pathname;
-    if (where === '/' && accept.includes('text/html') && !searchParams.has('format')) {
-      return new Response(request.method === 'HEAD' ? null : page, {
-        headers: { ...HEADERS, 'content-type': 'text/html; charset=utf-8' },
-      });
-    }
-    return send(...route(where, searchParams));
+    const wantsPage = !searchParams.has('format')
+      && (accept.includes('text/html') || PREVIEW_BOT.test(request.headers.get('user-agent') ?? ''));
+    const sendPage = (html) => new Response(request.method === 'HEAD' ? null : html, {
+      headers: { ...HEADERS, 'content-type': 'text/html; charset=utf-8' },
+    });
+    if (wantsPage && where === '/') return sendPage(homePage(origin));
+    const reply = route(where, searchParams);
+    if (wantsPage && reply[1].verdict) return sendPage(verdictPage(origin, reply[1]));
+    return send(...reply);
   };
 }
