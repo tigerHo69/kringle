@@ -75,3 +75,30 @@ test('the Vercel entry point finds the path either way', async () => {
     assert.equal((await (await vercel.fetch(new Request(url))).json()).present, 'socks');
   }
 });
+
+test('verdicts are pages for browsers and link previews, and JSON for curl', async () => {
+  const page = async (path, headers) => {
+    const response = await ask(path, { headers });
+    assert.match(response.headers.get('content-type'), /text\/html/, JSON.stringify(headers));
+    return response.text();
+  };
+  const html = await page('/naughty-or-nice/krampus', { accept: 'text/html' });
+  assert.match(html, /<title>krampus is on the NAUGHTY list<\/title>/);
+  assert.match(html, /og:image" content="http:\/\/pole\/cards\/naughty\.png"/);
+  assert.match(html, /og:url" content="http:\/\/pole\/naughty-or-nice\/krampus"/);
+  for (const agent of ['Slackbot-LinkExpanding 1.0', 'Twitterbot/1.0', 'WhatsApp/2.23', 'facebookexternalhit/1.1', 'Mozilla/5.0 (compatible; Discordbot/2.0)']) {
+    await page('/naughty-or-nice?name=Santa', { accept: '*/*', 'user-agent': agent });
+  }
+  const curl = await ask('/naughty-or-nice/krampus', { headers: { accept: '*/*', 'user-agent': 'curl/8.5.0' } });
+  assert.equal((await curl.json()).verdict, 'naughty');
+  const forced = await ask('/naughty-or-nice/krampus?format=json', { headers: { accept: 'text/html' } });
+  assert.equal((await forced.json()).verdict, 'naughty');
+});
+
+test('names cannot inject markup, and full stops in names are fine', async () => {
+  const get = async (name) => (await ask(`/naughty-or-nice/${encodeURIComponent(name)}`, { headers: { accept: 'text/html' } })).text();
+  const html = await get(`"><script>alert(1)</script>'&`);
+  assert.ok(!html.includes('<script>alert'));
+  assert.ok(html.includes('&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;&#39;&amp;'));
+  assert.match(await get('Dr. J. Frost'), /<p>You [^<]*<\/p>/);
+});

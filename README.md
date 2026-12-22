@@ -3,7 +3,10 @@
 A small Christmas API. Ping it for presents, milk, socks and your
 naughty-or-nice verdict. No key, no sign-up, no dependencies, some coal.
 
-**Try it: <https://kringle-kappa.vercel.app>**
+**Try it: <https://kringle-kappa.vercel.app>**, or
+[find out which list Tim is on](https://kringle-kappa.vercel.app/naughty-or-nice/Tim).
+
+![Asking Santa for milk, socks and coffee, then finding out that Tim is naughty](docs/demo.gif)
 
 ```console
 $ curl https://kringle-kappa.vercel.app/milk
@@ -46,6 +49,8 @@ Santa listens on port 2512 (set `PORT` to change it). Open
 - Add `?name=Alice` to any present and Santa checks the list first. Naughty
   names get coal. The list is a hash of the name, so a verdict never changes,
   and about one name in five is naughty. Names aren't stored.
+- Open a verdict in a browser, or paste its link into a chat, and you get a
+  page with a preview card. Add `?format=json` to get JSON there too.
 - Add `?format=text`, or send `Accept: text/plain`, for plain text.
 - Each visitor gets 60 requests a minute. The count is kept in memory, so on
   serverless hosts it is a speed bump and not a guarantee.
