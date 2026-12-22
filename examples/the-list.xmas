@@ -1,0 +1,14 @@
+Dear Santa,
+
+  P.S. Making a list, checking it twice.
+  wrap name with ask("Who should I look up?")
+
+  please check name == ""
+    ho ho ho "No name? Suspicious. Naughty."
+  check twice naughty_or_nice(name)
+    ho ho ho name + " is nice! " + sleeps() + " sleeps until Christmas."
+  otherwise
+    ho ho ho name + " is naughty. Enjoy the coal."
+  all is calm
+
+Love, The List Department

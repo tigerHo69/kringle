@@ -1,0 +1,37 @@
+{
+  "name": "kringle",
+  "version": "0.1.0",
+  "description": "A Christmas API. Ping it for presents, milk, socks and your naughty-or-nice verdict.",
+  "type": "module",
+  "bin": {
+    "kringle": "bin/kringle.js"
+  },
+  "exports": {
+    ".": "./src/api/handler.js",
+    "./lang": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples"
+  ],
+  "scripts": {
+    "start": "node bin/serve.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "christmas",
+    "santa",
+    "api",
+    "presents",
+    "programming-language"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tigerHo69/kringle.git"
+  },
+  "license": "MIT"
+}
