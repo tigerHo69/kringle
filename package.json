@@ -1,0 +1,14 @@
+{
+  "name": "kringle-lang",
+  "version": "0.1.0",
+  "description": "A programming language where every program is a letter to Santa.",
+  "type": "module",
+  "bin": { "kringle": "bin/kringle.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src", "examples"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "keywords": ["christmas", "santa", "programming-language", "interpreter", "esolang"],
+  "repository": { "type": "git", "url": "git+https://github.com/tigerHo69/kringle.git" },
+  "license": "MIT"
+}

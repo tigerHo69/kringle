@@ -1,0 +1,29 @@
+Dear Santa,
+
+  wrap days with ["first", "second", "third", "fourth", "fifth", "sixth",
+    "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"]
+  wrap gifts with ["a partridge in a pear tree", "Two turtle doves",
+    "Three French hens", "Four calling birds", "Five gold rings",
+    "Six geese a-laying", "Seven swans a-swimming", "Eight maids a-milking",
+    "Nine ladies dancing", "Ten lords a-leaping", "Eleven pipers piping",
+    "Twelve drummers drumming"]
+
+  elf sing(day)
+    ho ho ho "On the " + days[day] + " day of Christmas my true love gave to me"
+    check day == 0
+      ho ho ho "A partridge in a pear tree."
+      deliver
+    all is calm
+    P.S. count() happily counts backwards.
+    visit each verse on count(day, 1)
+      ho ho ho gifts[verse] + ","
+    all is calm
+    ho ho ho "And " + gifts[0] + "."
+  all is calm
+
+  please visit each day on count(0, 11)
+    please sing(day)
+    ho ho ho
+  all is calm
+
+Love, Your True Love

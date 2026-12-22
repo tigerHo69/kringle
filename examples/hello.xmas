@@ -1,0 +1,8 @@
+Dear Santa,
+
+  please wrap name with "world"
+  ho ho ho "Merry Christmas, " + name + "!"
+
+Love, Timmy
+
+P.S. Anything after "P.S." is a comment.

@@ -1,0 +1,16 @@
+Dear Santa,
+
+  P.S. FizzBuzz, but festive.
+  please visit each n on count(1, 15)
+    check n % 15 == 0
+      ho ho ho "Jingle Bells"
+    check twice n % 3 == 0
+      ho ho ho "Jingle"
+    check twice n % 5 == 0
+      ho ho ho "Bells"
+    otherwise
+      ho ho ho n
+    all is calm
+  all is calm
+
+Love, Every Interviewer Ever

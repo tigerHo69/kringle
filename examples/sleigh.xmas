@@ -1,0 +1,31 @@
+Dear Santa,
+
+  P.S. Harness the reindeer, then load the sleigh until something gives.
+  wrap capacity with 100
+  wrap load with 0
+
+  elf pack(present, weight)
+    check load + weight > capacity
+      coal present + " won't fit!"
+    all is calm
+    swap load for load + weight
+    ho ho ho "Packed " + present + " (" + load + "/" + capacity + ")"
+  all is calm
+
+  visit each deer on reindeer()
+    check deer == "Rudolph"
+      ho ho ho "And " + deer + " leads the way!"
+      up the chimney
+    all is calm
+    ho ho ho "On, " + deer + "!"
+  all is calm
+
+  please be good
+    pack("a train set", 40)
+    pack("a rocking horse", 45)
+    please pack("a real horse", 500)
+  krampus problem
+    ho ho ho "Krampus: " + problem
+  all is calm
+
+Love, The Loading Bay
