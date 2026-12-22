@@ -9,15 +9,22 @@ export function isNice(name) {
   const key = name.trim().toLowerCase();
   if (/\b(santa|claus|rudolph)\b/.test(key)) return true;
   if (/\b(krampus|scrooge)\b/.test(key)) return false;
-  let hash = 2166136261;
-  for (const char of key) hash = Math.imul(hash ^ char.codePointAt(0), 16777619) >>> 0;
-  return hash % 5 !== 0;
+  return hashName(name) % 5 !== 0;
 }
 
-export function sleepsUntilChristmas(today = new Date()) {
-  const day = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-  let christmas = Date.UTC(today.getFullYear(), 11, 25);
-  if (day > christmas) christmas = Date.UTC(today.getFullYear() + 1, 11, 25);
+export function hashName(name) {
+  let hash = 2166136261;
+  for (const char of name.trim().toLowerCase()) hash = Math.imul(hash ^ char.codePointAt(0), 16777619) >>> 0;
+  return hash;
+}
+
+export function sleepsUntilChristmas(today = new Date(), { utc = false } = {}) {
+  const [year, month, date] = utc
+    ? [today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()]
+    : [today.getFullYear(), today.getMonth(), today.getDate()];
+  const day = Date.UTC(year, month, date);
+  let christmas = Date.UTC(year, 11, 25);
+  if (day > christmas) christmas = Date.UTC(year + 1, 11, 25);
   return (christmas - day) / 86_400_000;
 }
 
