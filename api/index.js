@@ -1,7 +1,7 @@
 // The Vercel entry point. vercel.json sends every path here.
 import { createHandler } from '../src/api/handler.js';
 
-const handle = createHandler();
+const handle = createHandler({ analytics: true });
 
 export default {
   fetch(request) {

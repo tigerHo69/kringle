@@ -26,7 +26,8 @@ const ENDPOINTS = {
 
 // Creates a handler from a web-standard Request to a Response. The rate limit
 // lives in memory, so when several copies run, each one counts for itself.
-export function createHandler({ random = Math.random, now = () => new Date(), limit = 60 } = {}) {
+// `analytics` adds Vercel Web Analytics to the pages.
+export function createHandler({ random = Math.random, now = () => new Date(), limit = 60, analytics = false } = {}) {
   const pick = (list) => list[Math.floor(random() * list.length)];
   let visitors = new Map();
   let minute = 0;
@@ -130,11 +131,12 @@ export function createHandler({ random = Math.random, now = () => new Date(), li
     const wantsPage = !searchParams.has('format')
       && (accept.includes('text/html') || PREVIEW_BOT.test(request.headers.get('user-agent') ?? ''));
     const sendPage = (html) => new Response(request.method === 'HEAD' ? null : html, {
-      headers: { ...HEADERS, 'content-type': 'text/html; charset=utf-8' },
+      // Verdict URLs contain names, so other pages only get to see the origin.
+      headers: { ...HEADERS, 'content-type': 'text/html; charset=utf-8', 'referrer-policy': 'strict-origin' },
     });
-    if (wantsPage && where === '/') return sendPage(homePage(origin));
+    if (wantsPage && where === '/') return sendPage(homePage(origin, { analytics }));
     const reply = route(where, searchParams);
-    if (wantsPage && reply[1].verdict) return sendPage(verdictPage(origin, reply[1]));
+    if (wantsPage && reply[1].verdict) return sendPage(verdictPage(origin, reply[1], { analytics }));
     return send(...reply);
   };
 }
