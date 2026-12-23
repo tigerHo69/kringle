@@ -102,3 +102,23 @@ test('names cannot inject markup, and full stops in names are fine', async () =>
   assert.ok(html.includes('&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;&#39;&amp;'));
   assert.match(await get('Dr. J. Frost'), /<p>You [^<]*<\/p>/);
 });
+
+test('only the Vercel pages have analytics, and names are removed from it', async () => {
+  const init = { headers: { accept: 'text/html' } };
+  assert.ok(!(await (await ask('/', init)).text()).includes('/_vercel/'));
+  for (const path of ['/', '/naughty-or-nice/Tim']) {
+    const response = await vercel.fetch(new Request(`http://pole${path}`, init));
+    assert.equal(response.headers.get('referrer-policy'), 'strict-origin');
+    const html = await response.text();
+    assert.ok(html.includes('/_vercel/insights/script.js'));
+    const window = {};
+    const source = /<script>\n(  window\.va = [^]*?)<\/script>/.exec(html)[1];
+    new Function('window', source)(window);
+    const [name, beforeSend] = window.vaq[0];
+    assert.equal(name, 'beforeSend');
+    const clean = (url) => beforeSend({ type: 'pageview', url }).url;
+    assert.equal(clean('http://pole/?name=Tim'), 'http://pole/');
+    assert.equal(clean('http://pole/naughty-or-nice/Tim'), 'http://pole/naughty-or-nice/[name]');
+    assert.equal(clean('http://pole/naughty-or-nice?name=Tim'), 'http://pole/naughty-or-nice/[name]');
+  }
+});

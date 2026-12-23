@@ -48,12 +48,16 @@ Santa listens on port 2512 (set `PORT` to change it). Open
 
 - Add `?name=Alice` to any present and Santa checks the list first. Naughty
   names get coal. The list is a hash of the name, so a verdict never changes,
-  and about one name in five is naughty. Names aren't stored.
+  and about one name in five is naughty. Kringle doesn't store names, but
+  they're part of the URL, so the host may log them briefly.
 - Open a verdict in a browser, or paste its link into a chat, and you get a
   page with a preview card. Add `?format=json` to get JSON there too.
 - Add `?format=text`, or send `Accept: text/plain`, for plain text.
 - Each visitor gets 60 requests a minute. The count is kept in memory, so on
   serverless hosts it is a speed bump and not a guarantee.
+- The live site counts page views with Vercel Web Analytics, with names removed
+  first. Your own copy doesn't, unless you deploy it to Vercel and turn
+  analytics on there.
 
 ## Add a present
 

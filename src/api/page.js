@@ -30,8 +30,20 @@ const STYLE = `
   form input { flex: 1; min-width: 0; }
 `;
 
+// Verdict URLs contain names, so they are removed before anything is sent.
+const ANALYTICS = `<script>
+  window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', (event) => {
+    const { origin, pathname } = new URL(event.url);
+    const path = pathname.startsWith('/naughty-or-nice') ? '/naughty-or-nice/[name]' : pathname;
+    return { ...event, url: origin + path };
+  });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+`;
+
 // Everything passed in must already be escaped, except for the body.
-function layout({ title, description, url, image, icon, head = '', body }) {
+function layout({ title, description, url, image, icon, head = '', body, analytics }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -52,12 +64,12 @@ ${head}<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2
 <style>${STYLE}</style>
 </head>
 <body>
-${body}</body>
+${body}${analytics ? ANALYTICS : ''}</body>
 </html>
 `;
 }
 
-export function homePage(origin) {
+export function homePage(origin, { analytics = false } = {}) {
   return layout({
     title: 'Kringle: ping Santa for presents',
     description: 'A small Christmas API. No key, no sign-up, some coal.',
@@ -65,10 +77,11 @@ export function homePage(origin) {
     image: `${escape(origin)}/cards/home.png`,
     icon: '🎁',
     body: HOME,
+    analytics,
   });
 }
 
-export function verdictPage(origin, { name, verdict, message }) {
+export function verdictPage(origin, { name, verdict, message }, { analytics = false } = {}) {
   const nice = verdict === 'nice';
   const url = escape(`${origin}/naughty-or-nice/${encodeURIComponent(name)}`);
   const reason = escape(message.slice(message.indexOf('. ', name.length) + 2));
@@ -106,6 +119,7 @@ export function verdictPage(origin, { name, verdict, message }) {
   });
 </script>
 `,
+    analytics,
   });
 }
 
